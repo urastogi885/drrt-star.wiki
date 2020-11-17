@@ -13,15 +13,24 @@ ao-dRRT and dRRT* have shown to be scalable with low variance in first solution 
 - [Umang Rastogi](https://github.com/urastogi885/)
 - [Toyas Dhake](https://github.com/ToyasDhake)
 
-## What to mention
-1. Challenges
+## Modifications
+- We implement the algorithms on a 2D polygonal environment for 2 robots just as in the paper. However, we have used our own environment to put the algorithms to a test for impending collisions.
+- Our map includes a high-probability collision region (HPCR) in the center for the same. (Refer figure 1)
+- The robots start from opposite sides of the high-probability collision region with their target location on the diagonally opposite corner of the map. The start and target positions ensure that the robots must cross the high-probability collision region and thus face impending collision.
+- Figure 1 below indicates one of the starting of the robots.
+
+<p align="center">
+  <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/mapResized.png">
+  <br><b>Figure 1 - Map indicating start positions of the robots</b><br>
+</p>
 
 ## Results
-We have tried to reproduce the first solution time graph and scalability table mentioned in the paper. 
+We have tried to reproduce the first solution time graph and scalability table mentioned in the paper.
+ 
 <p align="center">
   <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/original_first_solution_time_graph.PNG">
   <br><b>Figure 1 - Original 1st solution time results from the paper</b><br>
 </p>
 
-## Modifications
-We implement in a 2D polygonal environment for 2 robots just as in the paper. However, we have modified the environment to check the performance of the algorithms mentioned in the paper map that has high collision probability in a region. The start points of the robots are at the corners of one side of the environment. The goal points of these robots are at the diagonally opposite corner of the environment with respect to their start positions. (See figure 1) Note that, as shown in figure 1, the robots have to pass a narrow central region where the robots face impending collision. We use the particular setup of the environment because of our plan to use a similar environment for our final project.
+## Challenges
+- The main challenge was to understand the algorithm. Some subroutines within the algorithms such as _connect_to_target_, _trace_path_, and steering function, (L(.)), have not been mentioned with great clarity that makes them difficult to implement. Authors had to be contacted to gain clarity on the methods.
