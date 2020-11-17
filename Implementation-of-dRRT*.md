@@ -33,4 +33,4 @@ We have tried to reproduce the first solution time graph and scalability table m
 </p>
 
 ## Challenges
-- The main challenge was to understand the algorithm. Some subroutines within the algorithms such as _connect_to_target_, _trace_path_, and steering function, (L(.)), have not been mentioned with great clarity that makes them difficult to implement. Authors had to be contacted to gain clarity on the methods.
+- The main challenge was to understand the algorithm. Some subroutines within the algorithms such as _connect_to_target_, _trace_path_, and the _steering function_, L(.), have not been mentioned with great clarity that makes them difficult to implement. Authors had to be contacted to gain clarity on the methods.
