@@ -33,7 +33,14 @@ ao-dRRT and dRRT* have shown to be scalable with low variance in first solution 
 
 ## Results
 - We have tried to reproduce the first solution time graph and scalability table mentioned in the paper.
-- Figure 3 shows the time taken by dRRT, ao-dRRT, and dRRT*, respectively, to find the first solution for the same start and end configuration but for a different number of nodes.
+- Figure 3 shows the time taken by dRRT, ao-dRRT, and dRRT*, respectively, to find the first solution for the same start and end configuration.
+- We have calculated the first solution time for ```nodes=9``` and ```nodes=42```. For the ```nodes=42``` case, we have 2 sub-cases: one in which the robots do not have to pass through the _HPCR_ and a hard case where the robots have to crossover the _HPCR_. Note that the sub-cases have been referred to as _42 simple_ and _42 difficult_ in figure 3.
+
+<p align="center">
+  <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/miniproject2%20performance.png">
+  <br><b>Figure 4 - First solution time for various cases using our implementation</b><br>
+</p>
+
 - Comparing figures 3 and 4, we can say that our implementation is slower than the one through which paper results have been derived. This might be for multiple reasons: difference in processing power or due to the overhead of Python as implementations are usually faster when done in languages, such as C++ and Java. The system used by the authors had 128 GB of RAM while our implementation ran on a system with only 16 GB of RAM.
 - However, we do retain the scalability of the algorithms that can also be seen in tables 1 and 2 below.
 
