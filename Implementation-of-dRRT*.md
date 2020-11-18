@@ -41,7 +41,7 @@ dRRT                       |  ao-dRRT                  |  dRRT*
   <br><b>Figure 3 - Path computed by all the algorithms</b><br>
 </p>
 
-- We have tried to reproduce the first solution time graph mentioned in the paper. Figure 5 shows the first time solution plot from the paper and figure 6 shows the query times for various cases.
+- We have tried to reproduce the first solution time graph mentioned in the paper. Figure 5 shows the first time solution plot from the paper.
 - Figure 4 shows the time taken by dRRT, ao-dRRT, and dRRT*, respectively, to find the first solution for the same start and end configuration.
 - We have calculated the first solution time for ```nodes=9``` and ```nodes=42```. For the ```nodes=42``` case, we have 2 sub-cases: one in which the robots do not have to pass through the _HPCR_ and a hard case where the robots have to crossover the _HPCR_. Note that the sub-cases have been referred to as _42 simple_ and _42 difficult_ in figure 3.
 
@@ -63,6 +63,7 @@ dRRT                       |  ao-dRRT                  |  dRRT*
   <br><b>Figure 6 - Query times for each of the cases along with all the algorithms</b><br>
 </p>
 
+- The table in figure 6 (above) shows query-time, path length, and the number of iterations it took in each case for dRRT, ao-dRRT, and dRRT* respectively.
 - Note that we have not tried to reproduce the solution cost versus iterations graph as it did not make sense to run 100,000 iterations for a difference less than a unit as compared to the first solution cost.
 
 ## Challenges
