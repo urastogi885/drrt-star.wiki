@@ -20,20 +20,28 @@ ao-dRRT and dRRT* have shown to be scalable with low variance in first solution 
 - Figure 1 below indicates one of the starting of the robots.
 
 <p align="center">
-  <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/mapResized.png">
+  <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/mapResized.png" width="600" height="300">
   <br><b>Figure 1 - Map indicating start positions of the robots</b><br>
 </p>
 
-## Results
-We have tried to reproduce the first solution time graph and scalability table mentioned in the paper.
- 
+- Look at figure 2 for the initial roadmap provided to the algorithm.
+
 <p align="center">
-  <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/original_first_solution_time_graph.PNG">
-  <br><b>Figure 2 - Original 1st solution time results from the paper</b><br>
+  <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/complex%20environment42.png"  width="500" height="500">
+  <br><b>Figure 2 - Initial roadmap provided to each of the algorithms</b><br>
 </p>
 
-- Using figures 2 and 3, it is easy to notice that our implementation is slower than the one through which paper results have been derived. This might be for multiple reasons: difference in processing power or due to the overhead of Python as implementations are usually faster in C++ and Java. The system used by the authors had 128 GB of RAM while our implementation ran on a system with only 16 GB of RAM.
+## Results
+- We have tried to reproduce the first solution time graph and scalability table mentioned in the paper.
+- Figure 3 shows the time taken by dRRT, ao-dRRT, and dRRT*, respectively, to find the first solution for the same start and end configuration but for a different number of nodes.
+- Comparing figures 3 and 4, we can say that our implementation is slower than the one through which paper results have been derived. This might be for multiple reasons: difference in processing power or due to the overhead of Python as implementations are usually faster when done in languages, such as C++ and Java. The system used by the authors had 128 GB of RAM while our implementation ran on a system with only 16 GB of RAM.
 - However, we do retain the scalability of the algorithms that can also be seen in tables 1 and 2 below.
+
+<p align="center">
+  <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/original_first_solution_time_graph.PNG">
+  <br><b>Figure 4 - Original 1st solution time results from the paper</b><br>
+</p>
+
 - Note that we have not tried to reproduce the solution cost versus iterations graph as it did not make sense to run 100,000 iterations for a difference less than a unit as compared to the first solution cost.
 
 ## Challenges
