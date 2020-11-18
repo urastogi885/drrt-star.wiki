@@ -14,7 +14,7 @@ ao-dRRT and dRRT* have shown to be scalable with low variance in first solution 
 - [Toyas Dhake](https://github.com/ToyasDhake)
 
 ## Modifications
-- We implement the algorithms on a 2D polygonal environment for 2 robots similar to the paper. However, we have used our own environment to put the algorithms to a test for impending collisions.
+- We implement the algorithms on a 2D polygonal environment for 2 robots similar to the paper. However, we have used our own environment of size 100x100 to put the algorithms to a test for impending collisions.
 - Our map includes a high-probability collision region (HPCR) in the center for the same. (Refer figure 1)
 - The robots start from opposite sides of the high-probability collision region with their target location on the diagonally opposite corner of the map. The start and target positions ensure that the robots must cross the high-probability collision region and thus face impending collision.
 - Figure 1 below indicates one of the starting of the robots.
