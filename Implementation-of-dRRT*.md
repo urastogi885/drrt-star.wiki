@@ -24,7 +24,7 @@ ao-dRRT and dRRT* have shown to be scalable with low variance in first solution 
   <br><b>Figure 1 - Map indicating start positions of the robots</b><br>
 </p>
 
-- Look at figure 2 for the initial roadmap provided to the algorithm.
+- Look at figure 2 for the initial roadmap provided to the algorithms. The initial roadmap is generated using PRM as described in the paper.
 
 <p align="center">
   <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/complex%20environment42.png"  width="500" height="500">
@@ -32,8 +32,17 @@ ao-dRRT and dRRT* have shown to be scalable with low variance in first solution 
 </p>
 
 ## Results
-- We have tried to reproduce the first solution time graph and scalability table mentioned in the paper.
-- Figure 3 shows the time taken by dRRT, ao-dRRT, and dRRT*, respectively, to find the first solution for the same start and end configuration.
+- First, let us see the path computed by each of the algorithms in figure 3. We can see that the paths get better as we move from the dRRT solution to ao-dRRT solution. The dRRT* solution is the most optimal among the 3 algorithms.
+
+dRRT                       |  ao-dRRT                  |  dRRT*
+:-------------------------:|:-------------------------:|:-------------------------:
+![](https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/complex%20environment42dRRT%20(2).png)  |  ![](https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/complex%20environment42aodRRT.png)  | ![](https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/complex%20environment42dRRtTStar.png)
+<p align=center>
+  <br><b>Figure 3 - Path computed by all the algorithms</b><br>
+</p>
+
+- We have tried to reproduce the first solution time graph mentioned in the paper. Figure 5 shows the first time solution plot from the paper and figure 6 shows the query times for various cases.
+- Figure 4 shows the time taken by dRRT, ao-dRRT, and dRRT*, respectively, to find the first solution for the same start and end configuration.
 - We have calculated the first solution time for ```nodes=9``` and ```nodes=42```. For the ```nodes=42``` case, we have 2 sub-cases: one in which the robots do not have to pass through the _HPCR_ and a hard case where the robots have to crossover the _HPCR_. Note that the sub-cases have been referred to as _42 simple_ and _42 difficult_ in figure 3.
 
 <p align="center">
@@ -41,12 +50,17 @@ ao-dRRT and dRRT* have shown to be scalable with low variance in first solution 
   <br><b>Figure 4 - First solution time for various cases using our implementation</b><br>
 </p>
 
-- Comparing figures 3 and 4, we can say that our implementation is slower than the one through which paper results have been derived. This might be for multiple reasons: difference in processing power or due to the overhead of Python as implementations are usually faster when done in languages, such as C++ and Java. The system used by the authors had 128 GB of RAM while our implementation ran on a system with only 16 GB of RAM.
-- However, we do retain the scalability of the algorithms that can also be seen in tables 1 and 2 below.
+- Comparing figures 4 and 5, we can say that our implementation is slower than the one through which paper results have been derived. This might be for multiple reasons: difference in processing power or due to the overhead of Python as implementations are usually faster when done in languages, such as C++ and Java. The system used by the authors had 128 GB of RAM while our implementation ran on a system with only 16 GB of RAM.
+- However, we can notice the scalability of dRRT* that outputs results in a matter of few milliseconds even when the number of nodes is increased in the last 2 cases.
 
 <p align="center">
   <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/original_first_solution_time_graph.PNG">
-  <br><b>Figure 4 - Original 1st solution time results from the paper</b><br>
+  <br><b>Figure 5 - Original 1st solution time results from the paper</b><br>
+</p>
+
+<p align="center">
+  <img src="https://github.com/urastogi885/multi-robot-mpnet/blob/main/results/Screenshot%202020-11-17%20233030.png">
+  <br><b>Figure 6 - Query times for each of the cases along with all the algorithms</b><br>
 </p>
 
 - Note that we have not tried to reproduce the solution cost versus iterations graph as it did not make sense to run 100,000 iterations for a difference less than a unit as compared to the first solution cost.
